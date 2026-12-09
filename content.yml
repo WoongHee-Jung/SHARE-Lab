@@ -81,14 +81,17 @@ people:
   - name: SeongJun Kim
     role: Undergraduate Researcher
     photo: assets/seongjun-kim.webp
+    avatar: assets/seongjun-kim-face.webp
     initials: SK
   - name: YongGun Lee
     role: Undergraduate Researcher
     photo: assets/yonggun-lee.webp
+    avatar: assets/yonggun-lee-face.webp
     initials: YL
   - name: JiHwan Lim
     role: Undergraduate Researcher
     photo: assets/jihwan-lim.webp
+    avatar: assets/jihwan-lim-face.webp
     initials: JL
   alumni: []
 publications: []

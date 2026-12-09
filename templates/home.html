@@ -148,6 +148,18 @@
           <small>{{ professor.title }} · {{ lab.university }}</small>
         </div>
       </a>
+      <!-- 학생·연구원: content.yml의 people 목록에서 자동으로 표시 (졸업생 제외). 사진: avatar -->
+      {% for group in ['graduate_students', 'undergraduate_researchers'] %}
+      {% for member in people[group] or [] %}
+      <a class="teaser-person" href="people.html#{{ member.name|slug }}">
+        {% if member.avatar or member.photo %}<img class="teaser-avatar" src="{{ member.avatar or member.photo }}" alt="{{ member.name }}" width="50" height="50" style="width:50px;height:50px;border-radius:50%;object-fit:cover;">{% else %}<span class="teaser-avatar">{{ member.initials }}</span>{% endif %}
+        <div>
+          <strong>{{ member.name }}</strong>
+          <small>{{ member.role }}</small>
+        </div>
+      </a>
+      {% endfor %}
+      {% endfor %}
     </div>
 
     <!-- [05] PUBLICATIONS 카드 -->
