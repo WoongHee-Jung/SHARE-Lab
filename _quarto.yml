@@ -10,7 +10,7 @@ project:
     - contact.qmd
 website:
   title: "SHARE Lab"
-  description: "Systems and Hazards Analysis for Resilience to Extremes at Dankook University"
+  description: "Systems and Hazard Analysis for Resilience to Extremes at Dankook University"
   favicon: assets/favicon.svg
   navbar: false
   page-footer: false
