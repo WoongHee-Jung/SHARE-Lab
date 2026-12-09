@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    사용법: content.yml 맨 위의  theme: default  값을 아래 이름 중 하나로 바꾸면
    사이트 색과 일러스트(assets/themes/<이름>/)가 그 테마로 바뀝니다.
-     default · spring · summer · autumn · winter · new-semester · christmas
+     default · spring · summer · autumn · winter · new-semester · christmas · seollal · chuseok
    default(기본 테마)의 색은 assets/styles.css 맨 아래 '사용자 설정'에 있으며,
    아래 주석에 그대로 적어 보관해 둡니다.
    일러스트를 새로 바꾸면: python scripts/make_theme_images.py
@@ -101,4 +101,69 @@ html[data-theme="christmas"] .hero-visual::before {
 }
 @media (max-width: 900px) {
   html[data-theme="christmas"] .hero-visual::before { width: 100px; height: 87px; top: -30px; }
+}
+
+
+/* 설날: 색동 + 복주머니 */
+html[data-theme="seollal"] {
+  --color-heading: #2A2244;
+  --color-accent: #B0283A;
+  --color-nav-active: #B0283A;
+  --color-button: #3A2E6E;
+  --color-button-hover: #2A2052;
+  --color-soft: #FBF6F4;
+  --color-border: #EFE4E2;
+}
+html[data-theme="seollal"] .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -7px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #D7263D 0 28px, #F4B400 28px 56px, #2E9E5B 56px 84px, #2B59C3 84px 112px, #E86FA8 112px 140px, #7B4FB0 140px 168px);
+  pointer-events: none;
+}
+html[data-theme="seollal"] .hero-visual { position: relative; }
+html[data-theme="seollal"] .hero-visual::before {
+  content: "";
+  position: absolute;
+  top: -60px; right: 4%;
+  width: 150px; height: 130px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='130' viewBox='0 0 150 130'%3E%3Cg%3E%3Cline x1='40' y1='0' x2='40' y2='58' stroke='%239AA0A8' stroke-width='1'/%3E %3Cpath d='M34 60 Q40 55 46 60 L44 66 L36 66Z' fill='%23E3B23C'/%3E %3Cpath d='M35 66 Q18 74 22 92 Q26 104 40 104 Q54 104 58 92 Q62 74 45 66Z' fill='%23C8372D'/%3E %3Cpath d='M23 85 Q40 91 57 85' stroke='%23E3B23C' stroke-width='3' fill='none'/%3E %3Ccircle cx='40' cy='96' r='3.2' fill='%23E3B23C'/%3E%3Cpath d='M35 67 l-6 9 M45 67 l6 9' stroke='%23E3B23C' stroke-width='1.5'/%3E%3C/g%3E%3Cg%3E%3Cline x1='108' y1='0' x2='108' y2='34' stroke='%239AA0A8' stroke-width='1'/%3E %3Cpath d='M102 36 Q108 31 114 36 L112 42 L104 42Z' fill='%23E3B23C'/%3E %3Cpath d='M103 42 Q86 50 90 68 Q94 80 108 80 Q122 80 126 68 Q130 50 113 42Z' fill='%232B4C9B'/%3E %3Cpath d='M91 61 Q108 67 125 61' stroke='%23E3B23C' stroke-width='3' fill='none'/%3E %3Ccircle cx='108' cy='72' r='3.2' fill='%23E3B23C'/%3E%3Cpath d='M103 43 l-6 9 M113 43 l6 9' stroke='%23E3B23C' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 추석: 보름달 + 금빛 */
+html[data-theme="chuseok"] {
+  --color-heading: #2E2A1E;
+  --color-accent: #8A5A0E;
+  --color-nav-active: #8A5A0E;
+  --color-button: #5B3A1E;
+  --color-button-hover: #432914;
+  --color-soft: #FBF8F0;
+  --color-border: #EEE6D3;
+}
+html[data-theme="chuseok"] .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -3px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #E3B23C 15%, #E3B23C 85%, transparent);
+  pointer-events: none;
+}
+html[data-theme="chuseok"] .hero-visual { position: relative; }
+html[data-theme="chuseok"] .hero-visual::before {
+  content: "";
+  position: absolute;
+  top: -78px; right: 2%;
+  width: 170px; height: 150px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='150' viewBox='0 0 170 150'%3E %3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23FFF3C4'/%3E%3Cstop offset='70%25' stop-color='%23F7D774'/%3E%3Cstop offset='100%25' stop-color='%23F2C94C'/%3E%3C/radialGradient%3E %3CradialGradient id='h' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='55%25' stop-color='%23F7D774' stop-opacity='.35'/%3E%3Cstop offset='100%25' stop-color='%23F7D774' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E %3Ccircle cx='100' cy='62' r='58' fill='url%28%23h%29'/%3E%3Ccircle cx='100' cy='62' r='38' fill='url%28%23g%29'/%3E %3Ccircle cx='88' cy='52' r='6' fill='%23EBC35A' opacity='.45'/%3E%3Ccircle cx='110' cy='74' r='8' fill='%23EBC35A' opacity='.35'/%3E%3Ccircle cx='112' cy='48' r='3.5' fill='%23EBC35A' opacity='.4'/%3E %3Cg fill='%23F2E3B3'%3E%3Ccircle cx='22' cy='30' r='1.6'/%3E%3Ccircle cx='44' cy='100' r='1.3'/%3E%3Ccircle cx='160' cy='120' r='1.5'/%3E%3Ccircle cx='30' cy='70' r='1'/%3E%3C/g%3E %3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="chuseok"] .hero-visual img { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  html[data-theme="seollal"] .hero-visual::before { width: 100px; height: 87px; top: -30px; }
+  html[data-theme="chuseok"] .hero-visual::before { width: 110px; height: 97px; top: -40px; }
 }

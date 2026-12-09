@@ -36,6 +36,8 @@ THEMES = {
     'winter':       {'blue_to': 228, 'sat': 0.80, 'green_sat': 0.35},
     'new-semester': {'blue_to': 112, 'sat': 0.75},
     'christmas':    {'blue_to': 158, 'sat': 1.0, 'val': 0.78, 'red_boost': 1.2},
+    'seollal':      {'blue_to': 290, 'sat': 0.75, 'red_boost': 1.1},
+    'chuseok':      {'blue_to': 40,  'sat': 0.85, 'green_sat': 0.9},
 }
 
 BLUE = (170.0, 260.0)    # hue range treated as blue

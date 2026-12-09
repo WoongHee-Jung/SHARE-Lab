@@ -1,4 +1,4 @@
-# 시즌 테마: default, spring, summer, autumn, winter, new-semester, christmas (assets/themes.css 참고)
+# 시즌 테마: default, spring, summer, autumn, winter, new-semester, christmas, seollal, chuseok (assets/themes.css 참고)
 theme: christmas
 lab:
   name: SHARE Lab
