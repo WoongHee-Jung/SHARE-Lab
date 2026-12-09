@@ -1243,6 +1243,18 @@ p {
 }
 
 
+/* ----- LINKED TEASERS, NEWS THUMBNAILS, ANCHORS ----- */
+a.teaser-person, a.news-row { color: inherit; text-decoration: none; }
+a.teaser-person:hover strong, a.news-row:hover strong { color: var(--color-accent); }
+img.teaser-avatar { object-fit: cover; padding: 0; flex: 0 0 50px; }
+.news-row { align-items: center; }
+.news-row strong { flex: 1; }
+.news-thumb { width: 88px; height: 58px; object-fit: cover; border-radius: 6px; flex: 0 0 88px; }
+.people-panel[id], .research-card[id], .simple-list li[id] { scroll-margin-top: 100px; }
+@media (max-width: 600px) { .news-row { gap: 14px; } .news-thumb { width: 64px; height: 44px; flex-basis: 64px; } }
+.people-panel:target, .research-card:target, .simple-list li:target { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 9px; }
+
+
 /* =====================================================================
    사용자 설정 (직접 수정하는 곳) — FONT / TEXT COLOR / BUTTON / BACKGROUND
    =====================================================================

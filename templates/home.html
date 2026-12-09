@@ -139,14 +139,15 @@
       </p>
       <a class="link-arrow" href="people.html">People</a>
 
-      <div class="teaser-person">
-        <span class="teaser-avatar">WJ</span>
+      <!-- 클릭하면 People 페이지의 해당 인물로 이동. 사진: content.yml의 professor.avatar -->
+      <a class="teaser-person" href="people.html#{{ professor.name|slug }}">
+        {% if professor.avatar %}<img class="teaser-avatar" src="{{ professor.avatar }}" alt="{{ professor.name }}">{% else %}<span class="teaser-avatar">WJ</span>{% endif %}
         <div>
           <!-- 이름, 직함, 대학: content.yml에서 수정 -->
           <strong>{{ professor.name }}</strong>
           <small>{{ professor.title }} · {{ lab.university }}</small>
         </div>
-      </div>
+      </a>
     </div>
 
     <!-- [05] PUBLICATIONS 카드 -->
@@ -181,10 +182,11 @@
 
     {% if news %}
       {% for item in news[:3] %}
-      <div class="news-row">
+      <a class="news-row" href="news.html#{{ item|news_anchor }}">
         <span>{{ item.date }}</span>
+        {% if item.image %}<img class="news-thumb" src="{{ item.image }}" alt="" loading="lazy">{% endif %}
         <strong>{{ item.title }}</strong>
-      </div>
+      </a>
       {% endfor %}
     {% else %}
       <p class="placeholder">

@@ -35,6 +35,13 @@ merged.sort(key=lambda p: (int(p.get('year') or 0),p.get('title','').lower()), r
 content['publications'] = merged
 
 env = Environment(loader=FileSystemLoader(str(ROOT / 'templates')), autoescape=select_autoescape(['html']), trim_blocks=True, lstrip_blocks=True)
+import re
+def slug(text):
+    return re.sub(r'[^a-z0-9]+', '-', str(text or '').lower()).strip('-')
+env.filters['slug'] = slug
+def news_anchor(item):
+    return item.get('id') or slug(f"news-{item.get('date','')}-{item.get('title','')}")[:80].strip('-')
+env.filters['news_anchor'] = news_anchor
 menu=[
     {'id':'home','title':'Home','url':'index.html'},
     {'id':'people','title':'People','url':'people.html'},
