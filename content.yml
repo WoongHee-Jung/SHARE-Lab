@@ -77,7 +77,19 @@ research:
   detail_image: research-detail-resilience.webp
 people:
   graduate_students: []
-  undergraduate_researchers: []
+  undergraduate_researchers:
+  - name: SeongJun Kim
+    role: Undergraduate Researcher
+    photo: assets/seongjun-kim.webp
+    initials: SK
+  - name: YongGun Lee
+    role: Undergraduate Researcher
+    photo: assets/yonggun-lee.webp
+    initials: YL
+  - name: JiHwan Lim
+    role: Undergraduate Researcher
+    photo: assets/jihwan-lim.webp
+    initials: JL
   alumni: []
 publications: []
 news:
