@@ -1244,8 +1244,9 @@ p {
 
 
 /* ----- LINKED TEASERS, NEWS THUMBNAILS, ANCHORS ----- */
-a.teaser-person, a.news-row { color: inherit; text-decoration: none; }
-a.teaser-person:hover strong, a.news-row:hover strong { color: var(--color-accent); }
+a.teaser-person, a.news-row, a.teaser-pub, a.pub-title-link { color: inherit; text-decoration: none; }
+a.teaser-pub { display: block; }
+a.teaser-person:hover strong, a.news-row:hover strong, a.teaser-pub:hover strong, a.pub-title-link:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
 img.teaser-avatar { object-fit: cover; padding: 0; flex: 0 0 50px; }
 .news-row { align-items: center; }
 .news-row strong { flex: 1; }

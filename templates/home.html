@@ -162,10 +162,11 @@
 
       <!-- 최신 논문 2편을 publications YAML 파일에서 불러옵니다. -->
       {% for item in publications[:2] %}
-      <div class="teaser-pub">
+      {# 클릭하면 저널의 논문 페이지(DOI)로 이동 #}
+      {% if item.doi %}<a class="teaser-pub" href="https://doi.org/{{ item.doi }}" target="_blank" rel="noopener noreferrer">{% else %}<div class="teaser-pub">{% endif %}
         <small>{{ item.year }} / {{ item.venue }}</small>
         <strong>{{ item.title }}</strong>
-      </div>
+      {% if item.doi %}</a>{% else %}</div>{% endif %}
       {% endfor %}
     </div>
   </section>
