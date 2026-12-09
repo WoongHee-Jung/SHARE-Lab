@@ -79,4 +79,10 @@ people:
   undergraduate_researchers: []
   alumni: []
 publications: []
-news: []
+news:
+- date: '2026-11-13'
+  title: SHARE Lab at the 2026 KIBSE Conference
+  summary: All members of SHARE Lab attended the 2026 Conference of the Korean Institute
+    of Bridge and Structural Engineers (KIBSE), held in Seoul. Prof. WoongHee Jung
+    coordinated the PechaKucha session.
+  image: assets/news-2026-kibse.webp
