@@ -1,0 +1,80 @@
+/* =====================================================================
+   SHARE Lab 시즌 테마 (색만 바꿈)
+   ---------------------------------------------------------------------
+   사용법: content.yml 맨 위의  theme: default  값을 아래 이름 중 하나로 바꾸면
+   사이트 색과 일러스트(assets/themes/<이름>/)가 그 테마로 바뀝니다.
+     default · spring · summer · autumn · winter · new-semester · christmas
+   default(기본 테마)의 색은 assets/styles.css 맨 아래 '사용자 설정'에 있으며,
+   아래 주석에 그대로 적어 보관해 둡니다.
+   일러스트를 새로 바꾸면: python scripts/make_theme_images.py
+   ===================================================================== */
+
+/* default (2026-12 저장된 기본 색)
+   heading #153758 · accent #206A9E · nav-active #155B8B
+   button #164C7B · button-hover #0D365B · soft #F7F9FA · border #E6EBEF */
+
+/* 봄: 벚꽃 */
+html[data-theme="spring"] {
+  --color-heading: #3B2A3F;
+  --color-accent: #B0436B;
+  --color-nav-active: #9E3A60;
+  --color-button: #9E3A60;
+  --color-button-hover: #7E2C4C;
+  --color-soft: #FBF5F7;
+  --color-border: #F0E3E8;
+}
+
+/* 여름: 바다 */
+html[data-theme="summer"] {
+  --color-heading: #0F3B46;
+  --color-accent: #0E7C86;
+  --color-nav-active: #0B6B74;
+  --color-button: #0B6B74;
+  --color-button-hover: #08525A;
+  --color-soft: #F2F9F9;
+  --color-border: #DDECEC;
+}
+
+/* 가을: 단풍 */
+html[data-theme="autumn"] {
+  --color-heading: #3D2A1C;
+  --color-accent: #B5541C;
+  --color-nav-active: #9A4518;
+  --color-button: #9A4518;
+  --color-button-hover: #7A3612;
+  --color-soft: #FBF6F1;
+  --color-border: #EFE4D8;
+}
+
+/* 겨울: 눈·밤하늘 */
+html[data-theme="winter"] {
+  --color-heading: #1C2541;
+  --color-accent: #4A5FA8;
+  --color-nav-active: #3A4C8C;
+  --color-button: #3A4C8C;
+  --color-button-hover: #2B3A6E;
+  --color-soft: #F4F6FB;
+  --color-border: #E3E7F1;
+}
+
+/* 새 학기(3월): 새싹 */
+html[data-theme="new-semester"] {
+  --color-heading: #1E3A1F;
+  --color-accent: #3F7F2E;
+  --color-nav-active: #356B27;
+  --color-button: #356B27;
+  --color-button-hover: #27511C;
+  --color-soft: #F5FAF1;
+  --color-border: #E2EDDA;
+}
+
+/* 크리스마스: 전나무 초록 + 빨강 강조 */
+html[data-theme="christmas"] {
+  --color-heading: #1F3A2E;
+  --color-accent: #B3262F;
+  --color-nav-active: #B3262F;
+  --color-button: #1F5C3F;
+  --color-button-hover: #164530;
+  --color-soft: #F6FAF7;
+  --color-border: #E3ECE6;
+}

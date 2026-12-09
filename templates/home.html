@@ -45,7 +45,7 @@
     <div class="hero-visual hero-visual-illustration">
       <img
         class="hero-art"
-        src="assets/hero-illustration.webp"
+        src="{{ themed('hero-illustration.webp') }}"
         alt="Illustration of natural hazards and interconnected infrastructure"
       >
       <div class="hero-art-caption">
@@ -103,7 +103,7 @@
         <a class="research-card" href="research.html#{{ item.slug }}">
           <div class="research-thumb">
             <img
-              src="assets/research-{{ item.slug }}.webp"
+              src="{{ themed('research-' ~ item.slug ~ '.webp') }}"
               loading="lazy"
               alt="Illustration for {{ item.title }}"
             >

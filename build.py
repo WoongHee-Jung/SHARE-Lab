@@ -51,18 +51,25 @@ menu=[
     {'id':'contact','title':'Contact','url':'contact.html'},
 ]
 import hashlib
-css_version=hashlib.md5((ROOT/'assets'/'styles.css').read_bytes()).hexdigest()[:8]
-ctx={**content,'menu':menu}
+css_version=hashlib.md5((ROOT/'assets'/'styles.css').read_bytes()+(ROOT/'assets'/'themes.css').read_bytes()).hexdigest()[:8]
+# Season theme: content.yml -> theme (default, spring, summer, autumn, winter, new-semester, christmas)
+theme=str(content.get('theme') or 'default')
+def themed(name):
+    if theme!='default' and (ROOT/'assets'/'themes'/theme/name).exists():
+        return f'assets/themes/{theme}/{name}'
+    return f'assets/{name}'
+env.globals['themed']=themed
+ctx={**content,'menu':menu,'theme':theme}
 shell=env.get_template('shell.html')
 for page in ['home','people','research','publications','news','contact']:
     filename='index' if page=='home' else page
     body=env.get_template(f'{page}.html').render(**ctx)
     whole=shell.render(**ctx, active=page, page_body=body)
     html=f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<html lang="en" data-theme="{theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>{'SHARE Lab' if page=='home' else page.capitalize()+' | SHARE Lab'}</title>
 <meta name="description" content="SHARE Lab at Dankook University – Systems and Hazards Analysis for Resilience to Extremes.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/styles.css?v={css_version}"></head>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/styles.css?v={css_version}"><link rel="stylesheet" href="assets/themes.css?v={css_version}"></head>
 <body>{whole}</body></html>'''
     (DIST / f'{filename}.html').write_text(html,encoding='utf-8')
     # Quarto-compatible source for those who prefer managing a Quarto website.

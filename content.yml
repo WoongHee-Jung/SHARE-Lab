@@ -1,3 +1,5 @@
+# 시즌 테마: default, spring, summer, autumn, winter, new-semester, christmas (assets/themes.css 참고)
+theme: default
 lab:
   name: SHARE Lab
   full_name: Systems and Hazards Analysis for Resilience to Extremes
